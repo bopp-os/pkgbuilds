@@ -19,7 +19,7 @@ jobs:
           fetch-depth: 0
 
       - name: Install dependencies
-        run: sudo apt-get install -y git curl gettext-base
+        run: sudo apt-get install -y git curl gettext-base jq
 
       - name: Check upstream AUR PKGBUILDs and open PRs
         env:
@@ -299,6 +299,15 @@ jobs:
 
             git checkout -b "$branch"
 
+            # AUR package: ask VAUR (model-reviewed AUR mirror) about it while the AUR clone is still here, for the PR
+            # body. Advisory only; the script always succeeds.
+            vaur_info=""
+            if [[ "$git_url" =~ ^https://aur\.archlinux\.org/([^/]+)$ ]]; then
+              vaur_name="${BASH_REMATCH[1]%.git}"
+              vaur_info=$(bash scripts/vaur-review.sh "$vaur_name" "$clone_dir") || true
+              echo "  VAUR: ${vaur_info%%$'\n'*}"
+            fi
+
             # Apply changes
             if [[ -n "$git_url" ]]; then
               sync_src_dir="$clone_dir"
@@ -358,6 +367,9 @@ jobs:
               export SOURCE_INFO="**AUR package:** \`$upstream_name\`"$'\n'"**AUR PKGBUILD:** cgit"
             else
               export SOURCE_INFO="**Upstream source type:** \`Custom URL\`"$'\n'"**Upstream PKGBUILD:** Link"
+            fi
+            if [[ -n "$vaur_info" ]]; then
+              SOURCE_INFO+=$'\n\n'"$vaur_info"
             fi
 
             # Safely substitute ONLY our short variables
