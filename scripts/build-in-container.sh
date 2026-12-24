@@ -22,7 +22,7 @@ want=3806768589376830FEA123D6CF30985CE903D47C
 
 # pacman 7 downloads as a sandboxed user (Landlock), which does not work inside a rootless container.
 pacman_opts=(--noconfirm)
-if pacman -S --help 2>&1 | grep -q -- --disable-sandbox; then pacman_opts+=(--disable-sandbox); fi
+if grep -q -- --disable-sandbox <<< "$(pacman -S --help 2>&1)"; then pacman_opts+=(--disable-sandbox); fi
 
 add_bopp_repo() {
   # Packages here can depend on each other (litterbox-sandbox-addons needs litterbox-sandbox), and `makepkg -s` only
@@ -111,6 +111,11 @@ if [[ ${#deps[@]} -gt 0 ]]; then
     pacman -S "${pacman_opts[@]}" --asdeps --needed "${names[@]}"
   fi
 fi
+
+# Compile for x86-64-v3 instead of the runner's own CPU. The check runs as the builder with everything installed, so it
+# sees what makepkg will see, and a native flag this drop-in does not know about stops the build.
+install -Dm644 "$here/makepkg-baseline.conf" /etc/makepkg.conf.d/zz-boppos-baseline.conf
+as_builder bash "$here/check-makepkg-flags.sh"
 
 mkdir -p "$out"
 (
