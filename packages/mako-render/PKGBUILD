@@ -38,7 +38,7 @@ makedepends=(
   'lib32-vulkan-icd-loader'
   'meson'
   'python'  ## BUILD_TESTING
-  # 'spirv-headers'
+  'spirv-headers'  # BoppOS: vkBasalt includes spirv/unified1/spirv.hpp; the AUR dropped this in 5.9.0
   # 'vulkan-headers' # >= 1.4.365
 )
 checkdepends=('nodejs')
@@ -128,7 +128,9 @@ build() {
 
 check() {
   pushd "MAKO-render-v$pkgver"
-  local excluded_tests="swapchain-retirement"
+  # BoppOS: arch-package-contract tests upstream's own -bin release scripts, not this build, and fails at random
+  # (tar | grep -q under pipefail: SIGPIPE)
+  local excluded_tests="(swapchain-retirement)|(arch-package-contract)"
   local ctest_flags=(
     --test-dir build
     --output-on-failure
