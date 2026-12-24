@@ -5,7 +5,7 @@
 pkgbase=boppos-bootc-installer
 pkgname=('boppos-bootc-installer' 'boppos-fisherman')
 pkgver=3.0.0
-pkgrel=3
+pkgrel=4
 # Pinned commits on the boppos branches. _fishcommit must match the fisherman submodule pin in bootc-installer.
 _commit=266143f7327343a5b9cfab6902e1c9ff093bb590
 _fishcommit=4a7ae3362cccb75537862199dd78c85e0481f1c0

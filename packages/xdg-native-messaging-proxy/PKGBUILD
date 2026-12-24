@@ -3,7 +3,7 @@
 
 pkgname=xdg-native-messaging-proxy
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Allow sandboxed applications to find and use native messaging hosts outside of the sandbox via dbus.'
 arch=('x86_64' 'i686')
 url='https://github.com/flatpak/xdg-native-messaging-proxy'
