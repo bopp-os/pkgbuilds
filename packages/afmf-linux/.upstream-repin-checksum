@@ -1,0 +1,1 @@
+Upstream tags releases with the previous version's sha256; scripts/repin-tag-checksum.sh sets the real one.
