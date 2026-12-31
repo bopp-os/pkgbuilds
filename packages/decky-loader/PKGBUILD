@@ -12,7 +12,7 @@
 #
 # Enable for one user with: systemctl enable --now decky-loader@<user>.service
 pkgname=decky-loader
-pkgver=3.3.1
+pkgver=4.0.0
 pkgrel=1
 pkgdesc="Homebrew plugin loader for the Steam client (Decky Loader, BoppOS build)"
 arch=('x86_64')
@@ -26,10 +26,10 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
   "decky-loader@.service"
   "decky-loader-helper"
   "disable-self-update.patch")
-sha256sums=('8c102ef54c7be4b2505564850e865c124f85712e5636b164bc73134ecf0a5813'
+sha256sums=('a1ace9ed37241900dad70f54373ecab473cabb4bb695eaf770e6a0cc7580cba9'
             '08b9b72988c68278ed35f109f53c272dee2e5da3018b6809768075c0da7448d6'
             '1d97e835dd9bb24fc236ea6b9e40f7a4a8d5176297e8e21e20e5e1510bfc8065'
-            'a2c841bb14c1c8a941b9dbfd4bec78e080c9b4c12246eec5063b165f464f0e4f')
+            'f6e0a4064f33068c110b5a64bd457c8b9f69434b52644b025a74bab571da9e79')
 
 prepare() {
   cd "$srcdir/$pkgname-$pkgver"

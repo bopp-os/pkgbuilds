@@ -10,8 +10,8 @@
 +        self.isSupported: bool = False
          self.repo = getenv('DECKY_REPO', 'SteamDeckHomebrew/decky-loader')
          self.git_branch = getenv('DECKY_BRANCH', 'dirty')
- 
-@@ -228,7 +230,7 @@
+         self.git_pr = getenv('DECKY_PR', None)
+@@ -230,7 +232,7 @@
          await self.do_restart()
  
      async def do_update(self):
@@ -20,7 +20,7 @@
          try:
              assert self.remoteVer
          except AssertionError:
-@@ -304,6 +306,7 @@
+@@ -306,6 +308,7 @@
          return result
  
      async def download_testing_version(self, pr_id: int, sha_id: str):
