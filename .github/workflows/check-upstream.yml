@@ -350,6 +350,16 @@ jobs:
               continue
             fi
 
+            # An upstream that tags releases with the previous version's sha256 (opt-in: .upstream-repin-checksum)
+            repin_rc=0
+            repin_info=$(bash scripts/repin-tag-checksum.sh "$pkg_dir") || repin_rc=$?
+            if [[ $repin_rc -ne 0 ]]; then
+              echo "::warning::$pkg_name: could not correct the source checksum (exit $repin_rc); no PR this run"
+              git checkout -q -f main
+              git branch -q -D "$branch"
+              continue
+            fi
+
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
 
@@ -370,6 +380,10 @@ jobs:
             fi
             if [[ -n "$vaur_info" ]]; then
               SOURCE_INFO+=$'\n\n'"$vaur_info"
+            fi
+
+            if [[ "$repin_info" == *"->"* ]]; then
+              SOURCE_INFO+=$'\n\n'"**Checksum replaced:** upstream's was wrong for this release, so this is the hash of what we downloaded. \`$repin_info\`"
             fi
 
             # Safely substitute ONLY our short variables
