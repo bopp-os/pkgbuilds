@@ -10,6 +10,8 @@ on:
       - 'scripts/check-sources.sh'
       - 'scripts/pin-release-checksums.sh'
       - 'scripts/test-pin-release-checksums.sh'
+      - 'scripts/repin-tag-checksum.sh'
+      - 'scripts/test-repin-tag-checksum.sh'
       - 'scripts/bump-branch-commits.sh'
       - 'scripts/test-bump-branch-commits.sh'
       - '.github/workflows/check-sources.yml'
@@ -28,6 +30,9 @@ jobs:
 
       - name: Test the checksum pinning script
         run: bash scripts/test-pin-release-checksums.sh
+
+      - name: Test the stale checksum script
+        run: bash scripts/test-repin-tag-checksum.sh
 
       - name: Test the branch-following bump script
         run: bash scripts/test-bump-branch-commits.sh
